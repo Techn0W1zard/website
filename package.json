@@ -9,6 +9,8 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@fontsource-variable/grenze-gotisch": "^6.0.1",
+    "@fontsource/grenze": "^6.0.1",
     "@tailwindcss/vite": "^4.1.11",
     "astro": "^5.12.5",
     "tailwindcss": "^4.1.11"

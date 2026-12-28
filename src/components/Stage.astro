@@ -1,0 +1,140 @@
+---
+// The full-screen wizard scene with a wordmark and a row beneath it.
+export interface Props {
+  /** One or two words, set as the page heading. */
+  words: string[];
+  label: string;
+  /** Width of the heading in em, on one line and stacked. */
+  measure?: [line: number, stack: number];
+  /** Show nothing of him but his eyes. */
+  hidden?: boolean;
+}
+const { words, label, measure = [5.62, 2.86], hidden = false } = Astro.props;
+---
+
+<main class="stage" data-hidden={hidden ? '' : undefined} style={`--line: ${measure[0]}; --stack: ${measure[1]}`}>
+  <canvas aria-hidden="true"></canvas>
+  <img class="fallback" src="/logo.svg" alt="" width="240" height="252" />
+  <noscript><style is:inline>.stage .fallback { display: block } .stage h1 { opacity: 1 }</style></noscript>
+  <div class="base">
+    <h1 aria-label={label}>{words.map((word) => <span aria-hidden="true">{word}</span>)}</h1>
+    <div class="row"><slot /></div>
+  </div>
+</main>
+
+<style>
+  .stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    height: 100svh;
+    min-height: 30rem;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  canvas {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    visibility: hidden;
+    touch-action: manipulation;
+  }
+
+  /* Only for browsers that cannot draw the scene. */
+  .fallback {
+    display: none;
+    position: absolute;
+    top: 6%;
+    left: 50%;
+    z-index: -1;
+    width: auto;
+    height: 52%;
+    translate: -50% 0;
+  }
+
+  :global(.lit) canvas {
+    visibility: visible;
+  }
+
+  :global(.unlit) .fallback {
+    display: block;
+  }
+
+  .base {
+    --gutter: max(clamp(1.25rem, 3vw, 3rem), env(safe-area-inset-left), env(safe-area-inset-right));
+    --size: min((100vw - 2 * var(--gutter)) / var(--line), 36svh);
+    width: calc(var(--size) * var(--line));
+    margin: 0 auto;
+    padding-bottom: max(clamp(1.25rem, 3.4vh, 2.25rem), env(safe-area-inset-bottom));
+    pointer-events: none;
+  }
+
+  h1 {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--size);
+    line-height: 0.84;
+    text-align: center;
+    white-space: nowrap;
+    /* The scene draws this text itself. If it never starts, show it anyway. */
+    opacity: 0;
+    animation: show 0.4s 2.5s forwards;
+  }
+
+  :global(.lit) h1 {
+    color: transparent;
+    opacity: 1;
+    animation: none;
+  }
+
+  :global(.unlit) h1 {
+    opacity: 1;
+    animation: none;
+  }
+
+  @keyframes show {
+    to { opacity: 1; }
+  }
+
+  .row {
+    margin-top: clamp(0.75rem, 2.2vh, 1.5rem);
+  }
+
+  @media (max-aspect-ratio: 4/5) {
+    .base {
+      --size: min((100vw - 2 * var(--gutter)) / var(--stack), 19svh);
+      width: auto;
+      margin: 0 var(--gutter);
+    }
+
+    h1 {
+      line-height: 0.76;
+    }
+
+    h1 span {
+      display: block;
+    }
+  }
+
+  /* Phones on their side. */
+  @media (max-height: 30rem) and (min-aspect-ratio: 4/5) {
+    .stage {
+      min-height: 17rem;
+    }
+
+    .base {
+      --size: min((100vw - 2 * var(--gutter)) / var(--line), 30svh);
+      width: auto;
+      margin: 0 var(--gutter);
+      padding-bottom: max(0.625rem, env(safe-area-inset-bottom));
+    }
+
+    .row {
+      margin-top: 0.25rem;
+    }
+  }
+</style>

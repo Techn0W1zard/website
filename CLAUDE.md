@@ -1,72 +1,42 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Guidance for Claude Code when working in this repository.
 
-## Project Overview
+## Overview
 
-This is the TechnoWizard company website - a modern, dark-themed corporate site built with Astro and TypeScript. The site showcases TechnoWizard LLC's software development services, with a focus on their flagship project Sorteo Club (a private lottery platform for Mexico).
+One-page site for TechnoWizard LLC, built with Astro 5, TypeScript and Tailwind CSS 4. No JavaScript frameworks. Pushing to `main` deploys to GitHub Pages.
 
-## Development Commands
+## Content rules
+
+The site deliberately carries no personal name, bio, work history, email, social links, product claims or structured data (JSON-LD). Scrapers used them for spam. Do not add any back unless asked.
+
+## Commands
 
 ```bash
-# Start development server at localhost:4321
-npm run dev
-
-# Build production site to ./dist/
-npm run build
-
-# Preview production build locally
+npm run dev      # localhost:4321
+npm run build    # output in ./dist
 npm run preview
-
-# Install dependencies
-npm install
 ```
 
-## Architecture & Key Concepts
+## Structure
 
-### Tech Stack
-- **Astro 5** with TypeScript for static site generation
-- **Tailwind CSS 4** with Vite plugin for styling
-- **No JavaScript frameworks** - pure Astro components for optimal performance
+- `src/components/Stage.astro`: full-screen scene with a wordmark and a row beneath it. Used by both pages.
+- `src/pages/index.astro`: home page and the four spell buttons
+- `src/pages/404.astro`: same scene with only his eyes showing
+- `src/scripts/wizard/`: raw WebGL2, no libraries
+  - `mesh.ts` builds the wizard from parametric surfaces, `shaders.ts` holds all GLSL, `scene.ts` handles layout, state and the frame loop, `main.ts` connects it to the page
+- `src/layouts/Layout.astro`: document head, font preloads, share tags
+- `src/styles/global.css`: fonts and color tokens
+- `public/logo.svg`, `favicon.svg`, `apple-touch-icon.png`, `card.jpg` (share image, captured from the home page at 1200x630)
 
-### Design System
-The site uses a consistent dark theme with defined color variables:
-- Primary: Electric Blue (#0066FF)
-- Secondary: Deep Purple (#6B46C1)  
-- Accent: Cyan (#00D4FF)
-- Background: Gray-950 with Gray-100 text
+The scene draws the `h1` text itself, reading font and position from the DOM; the real `h1` goes transparent. `measure` on `Stage` is the heading's width in em, so update it if the words or font change.
 
-### Site Structure
-- **Layout System**: Single base layout (`src/layouts/Layout.astro`) with TypeScript props interface
-- **Navigation**: Fixed header with mobile-responsive hamburger menu (`src/components/Navigation.astro`)
-- **Pages**: File-based routing with 5 main pages (Home, About, Services, Portfolio, Contact)
-- **Styling**: Global CSS in `src/styles/global.css` with Tailwind base layer customizations
+## Behavior to preserve
 
-### Content Strategy
-- **Homepage**: Hero section with animated backgrounds, services preview, CTA sections
-- **About**: Company story, statistics, core values with icon grid
-- **Services**: Detailed service offerings in card layout, development process timeline
-- **Portfolio**: Featured project (Sorteo Club) with detailed case study, technology showcase
-- **Contact**: Professional contact form with FAQ section and company info
+- `html.lit` means the scene is running, `html.unlit` means WebGL is unavailable: the page falls back to the logo and plain text.
+- `prefers-reduced-motion` renders still frames only, with no shockwaves, flashes or particles.
+- Resolution drops automatically if frames run long, and the frame rate halves when nothing is happening.
 
-### Typography & Fonts
-- Display font: Space Grotesk (headings)
-- Body font: Inter (paragraphs, UI)
-- Fonts loaded via Google Fonts with preconnect optimization
+## Design
 
-### Component Patterns
-- Gradient backgrounds and borders for visual hierarchy
-- Consistent icon usage with Heroicons SVGs
-- Hover effects and transitions for interactivity
-- Mobile-first responsive design with Tailwind breakpoints
-
-### Form Handling
-The contact form uses client-side JavaScript for basic submission handling (currently simulated). For production, integrate with form handling services like Formspree or Netlify Forms.
-
-## Content Updates
-
-When updating content:
-- Company information and service descriptions are in individual page files
-- Color scheme variables are in `src/styles/global.css` 
-- Navigation links are defined in the Navigation component
-- SEO metadata (titles, descriptions) are passed as props to the Layout component
+A heat camera pointed at a wizard, engraved in light. Cold violet, infrared `#FF2961`, orange, gold `#FFD975`, on void `#0A0320`; lettering in bone `#FFECDB`. Frost swaps the whole scale for ice blues. Grenze Gotisch for the wordmark, Grenze for text, both self-hosted.

@@ -1,0 +1,48 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Stage from '../components/Stage.astro';
+---
+
+<Layout title="Page not found, TechnoWizard" description="This page does not exist." noindex>
+  <Stage words={['Vanished']} label="Vanished" measure={[3.64, 3.64]} hidden>
+    <div class="foot">
+      <p>There’s no page at this address.</p>
+      <a href="/">Go to the home page</a>
+    </div>
+  </Stage>
+</Layout>
+
+<script>
+  import '../scripts/wizard/main';
+</script>
+
+<style>
+  .foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    font-size: clamp(1.125rem, 1.35vw, 1.375rem);
+  }
+
+  a {
+    padding: 0.5rem 0;
+    color: var(--color-gold);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+    pointer-events: auto;
+  }
+
+  a:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+    border-radius: 0.25rem;
+  }
+</style>
